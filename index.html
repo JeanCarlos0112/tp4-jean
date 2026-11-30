@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizador CRUD em Arquivo Binário — AEDs III</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Visualizador de Arquivo Binário — CRUD de Produtos</h1>
+        <p class="subtitle">Algoritmos e Estruturas de Dados III · PUC Minas · Persistência exclusiva em vetor de bytes (<code>localStorage</code> + <code>ByteStream.js</code>)</p>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-exemplos" class="btn btn-secondary" title="Insere 3 produtos de demonstração no vetor de bytes">Carregar exemplos</button>
+        <button type="button" id="btn-compactar" class="btn btn-secondary" title="Remove fisicamente registros com lápide '*' e sobras">Compactar arquivo</button>
+        <button type="button" id="btn-limpar" class="btn btn-danger-outline" title="Reinicia o arquivo apenas com os 4 bytes do cabeçalho">Limpar arquivo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="mensagem-sistema" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <section class="stats-bar" aria-label="Resumo do arquivo">
+      <div class="stat-card">
+        <span class="stat-label">Tamanho do arquivo</span>
+        <strong id="stat-bytes">4 bytes</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Cabeçalho (<code>ultimoId</code>)</span>
+        <strong id="stat-ultimo-id">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Registros ativos (<code>' '</code>)</span>
+        <strong id="stat-ativos">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Excluídos com lápide (<code>'*'</code>)</span>
+        <strong id="stat-excluidos">0</strong>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- Coluna esquerda: Operações CRUD -->
+      <div class="col-crud">
+        <section class="card">
+          <div class="card-header">
+            <h2 id="form-titulo">Incluir Produto</h2>
+            <span id="form-modo-badge" class="badge badge-create">CREATE</span>
+          </div>
+          <form id="form-produto" novalidate>
+            <input type="hidden" id="campo-id" value="">
+
+            <div class="field">
+              <label for="campo-nome">Nome do produto <span class="type-tag">String UTF-8 (2 + N bytes)</span></label>
+              <input type="text" id="campo-nome" placeholder="Ex.: Teclado Mecânico" maxlength="120" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="campo-preco">Preço (R$) <span class="type-tag">double (8B)</span></label>
+                <input type="number" id="campo-preco" step="0.01" min="0" placeholder="Ex.: 249.90" required>
+              </div>
+              <div class="field">
+                <label for="campo-estoque">Estoque <span class="type-tag">short (2B)</span></label>
+                <input type="number" id="campo-estoque" step="1" min="0" max="32767" placeholder="Ex.: 15" required>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="campo-data">Data de cadastro <span class="type-tag">Date (4B)</span></label>
+                <input type="date" id="campo-data" required>
+              </div>
+              <div class="field field-checkbox">
+                <label class="checkbox-label" for="campo-ativo">
+                  <input type="checkbox" id="campo-ativo" checked>
+                  <span>Produto ativo <span class="type-tag">boolean (1B)</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-salvar" class="btn btn-primary">Incluir no arquivo</button>
+              <button type="button" id="btn-cancelar-edicao" class="btn btn-ghost hidden">Cancelar alteração</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Consultar, Alterar e Excluir</h2>
+            <span class="badge badge-read">READ / UPDATE / DELETE</span>
+          </div>
+
+          <form id="form-busca" class="search-bar">
+            <input type="text" id="campo-busca" placeholder="Buscar por ID exato (ex.: 1) ou nome...">
+            <button type="submit" class="btn btn-secondary">Buscar</button>
+            <button type="button" id="btn-limpar-busca" class="btn btn-ghost">Todos</button>
+          </form>
+
+          <div id="resumo-busca" class="search-summary"></div>
+
+          <div class="table-wrap">
+            <table class="records-table">
+              <thead>
+                <tr>
+                  <th>ID / Offset</th>
+                  <th>Produto</th>
+                  <th>Preço</th>
+                  <th>Est.</th>
+                  <th>Data</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-produtos"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Coluna direita: Visualização do Arquivo de Bytes -->
+      <div class="col-bytes">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Mapa Visual do Vetor de Bytes</h2>
+              <p class="card-desc">Passe o mouse ou clique em qualquer byte para inspecionar seu offset, tipo e valor decodificado.</p>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Formato de exibição dos bytes">
+              <button type="button" id="btn-fmt-hex" class="toggle-btn active">Hex (00..FF)</button>
+              <button type="button" id="btn-fmt-dec" class="toggle-btn">Int8 (-128..127)</button>
+            </div>
+          </div>
+
+          <div class="legend" aria-label="Legenda das cores dos campos">
+            <span class="legend-item"><i class="swatch c-cabecalho"></i>Cabeçalho (<code>ultimoId</code>)</span>
+            <span class="legend-item"><i class="swatch c-lapide_ativa"></i>Lápide ativa (<code>' '</code>)</span>
+            <span class="legend-item"><i class="swatch c-lapide_excluida"></i>Lápide excluída (<code>'*'</code>)</span>
+            <span class="legend-item"><i class="swatch c-tamanho"></i>Tam. registro (<code>short</code>)</span>
+            <span class="legend-item"><i class="swatch c-id"></i><code>id</code> (<code>int</code>)</span>
+            <span class="legend-item"><i class="swatch c-nome_tam"></i><code>nome.tam</code> (<code>short</code>)</span>
+            <span class="legend-item"><i class="swatch c-nome"></i><code>nome</code> (UTF-8)</span>
+            <span class="legend-item"><i class="swatch c-preco"></i><code>preco</code> (<code>double</code>)</span>
+            <span class="legend-item"><i class="swatch c-estoque"></i><code>estoque</code> (<code>short</code>)</span>
+            <span class="legend-item"><i class="swatch c-dataCadastro"></i><code>dataCadastro</code> (<code>Date</code>)</span>
+            <span class="legend-item"><i class="swatch c-ativo"></i><code>ativo</code> (<code>boolean</code>)</span>
+            <span class="legend-item"><i class="swatch c-sobra"></i>Sobra no slot</span>
+            <span class="legend-item"><i class="swatch c-dados_excluidos"></i>Corpo excluído</span>
+          </div>
+
+          <div id="inspetor-byte" class="byte-inspector">
+            Passe o cursor sobre um byte abaixo para ver a qual registro e campo ele pertence.
+          </div>
+
+          <div id="grade-bytes" class="byte-grid" aria-label="Vetor contíguo de bytes do arquivo"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Estrutura Física por Segmentos</h2>
+            <span class="type-tag">Leitura sequencial do offset 0 ao fim</span>
+          </div>
+          <div id="lista-segmentos" class="segments-list"></div>
+
+          <details class="raw-storage-box">
+            <summary>Ver conteúdo bruto salvo no <code>localStorage</code> (vetor de números inteiros)</summary>
+            <pre id="raw-localstorage"></pre>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="ByteStream.js"></script>
+  <script src="Produto.js"></script>
+  <script src="ArquivoProdutos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

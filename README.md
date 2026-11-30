@@ -1,0 +1,221 @@
+<div align="center">
+
+# Visualizador de Arquivo Binário — CRUD de Produtos
+
+### Trabalho Prático 4 — Projeto Extensionista
+
+**Algoritmos e Estruturas de Dados III** · Ciência da Computação · PUC Minas — Coração Eucarístico  
+
+Prof. Marcos André S. Kutova · 2º semestre de 2026
+
+**Vídeo de demonstração:** `[INSERIR LINK DO VÍDEO AQUI ANTES DA ENTREGA]`
+
+</div>
+
+## Participantes
+
+| Nome |
+|------|
+| Arthur Mendes Lima |
+| Gabriel Teodoro Gomes |
+| Jean Carlos Lopes Lellis |
+| Nicolas Alexandre Torres Dias |
+
+## Sumário
+
+1. [Descrição do sistema](#1-descrição-do-sistema)
+2. [Como executar](#2-como-executar)
+3. [Estrutura binária do arquivo](#3-estrutura-binária-do-arquivo)
+4. [Telas do sistema](#4-telas-do-sistema)
+5. [Classes criadas e utilizadas](#5-classes-criadas-e-utilizadas)
+6. [Operações especiais implementadas](#6-operações-especiais-implementadas)
+7. [Avaliação extensionista com usuários](#7-avaliação-extensionista-com-usuários)
+8. [Checklist oficial](#8-checklist-oficial)
+
+---
+
+## 1. Descrição do sistema
+
+Este projeto extensionista consiste em uma aplicação web interativa criada apenas com **HTML, CSS e JavaScript puro** para auxiliar estudantes de **Algoritmos e Estruturas de Dados III** a compreenderem, na prática e byte a byte, como registros de tamanho variável são organizados e manipulados em um arquivo binário sequencial.
+
+A aplicação implementa o **CRUD completo (inclusão, consulta/busca, alteração e exclusão)** da entidade `Produto`, além da operação de **compactação (reorganização física)** do arquivo. Seguindo estritamente a regra do trabalho:
+
+* **Nenhum vetor de objetos** é mantido em memória ou salvo no navegador.
+* O único dado persistido na API `localStorage` (chave `aeds3_tp4_arquivo_produtos_bytes`) é um **vetor de números inteiros de 8 bits com sinal (`Int8Array`, valores de `-128` a `127`)** que representa fielmente o conteúdo binário do arquivo.
+* Todas as conversões entre tipos primitivos/strings/datas e vetores de bytes são realizadas com a biblioteca `ByteStream.js` disponibilizada pelo professor.
+
+---
+
+## 2. Como executar
+
+Por utilizar apenas HTML, CSS e JavaScript nativos sem empacotadores ou dependências externas, basta abrir o arquivo `index.html` diretamente em qualquer navegador moderno (duplo clique) ou servi-lo localmente:
+
+```bash
+# Opção 1: abrir diretamente no navegador
+xdg-open index.html   # Linux (ou clique duas vezes em index.html no Windows/macOS)
+
+# Opção 2: servidor estático simples
+python3 -m http.server 8000
+# Acesse http://localhost:8000
+```
+
+> **Dica:** O botão **Carregar exemplos** no topo da página insere 3 produtos diretamente no vetor de bytes usando `ArquivoProdutos.create()`, facilitando a exploração imediata. O botão **Limpar arquivo** reinicia o `localStorage` com apenas os 4 bytes do cabeçalho (`[0, 0, 0, 0]`).
+
+---
+
+## 3. Estrutura binária do arquivo
+
+O vetor de bytes armazenado no `localStorage` reproduz o formato binário big-endian (`DataOutputStream` do Java) estudado em sala:
+
+### Cabeçalho do arquivo (4 bytes — offsets `0..3`)
+
+| Offset | Tamanho | Tipo (`ByteStream`) | Descrição |
+|---|---|---|---|
+| `0..3` | 4 bytes | `int` (`writeInt` / `readInt`) | `ultimoId`: último ID sequencial gerado pelo arquivo (inicia em `0`). |
+
+### Estrutura de cada registro (a partir do offset `4`)
+
+| Campo | Tamanho | Tipo (`ByteStream`) | Descrição |
+|---|---|---|---|
+| **Lápide** | 1 byte | `byte` (`writeByte` / `readByte`) | `' '` (`32` / `0x20`) para registro ativo; `'*'` (`42` / `0x2A`) para registro excluído. |
+| **Tamanho do slot** | 2 bytes | `short` (`writeShort` / `readShort`) | Comprimento em bytes reservado ao corpo do registro. |
+| `id` | 4 bytes | `int` (`writeInt` / `readInt`) | Identificador sequencial exclusivo do produto. |
+| `nome` | `2 + N` bytes | `String` (`writeString` / `readString`) | 2 bytes (`short` sem sinal) com o tamanho UTF-8 seguidos dos `N` bytes do texto em UTF-8. |
+| `preco` | 8 bytes | `double` (`writeDouble` / `readDouble`) | Preço unitário em ponto flutuante de precisão dupla (IEEE 754). |
+| `estoque` | 2 bytes | `short` (`writeShort` / `readShort`) | Quantidade em estoque (`0` a `32.767`). |
+| `dataCadastro` | 4 bytes | `Date` (`writeDate` / `readDate`) | Dias desde `01/01/1970` UTC (*epoch day*). |
+| `ativo` | 1 byte | `boolean` (`writeBoolean` / `readBoolean`) | `1` (`true`) para produto ativo ou `0` (`false`) para inativo. |
+| *Sobra opcional* | `0+` bytes | preenchimento `0x00` | Espaço livre residual dentro do slot quando uma alteração diminui o nome do produto. |
+
+---
+
+## 4. Telas do sistema
+
+### Painel CRUD e Mapa Visual do Vetor de Bytes (modo Hexadecimal)
+
+A tela abaixo mostra o arquivo após carregar 3 produtos de exemplo, alterar o Produto `#2` para um nome menor (*in-place*, gerando 4 bytes de sobra `00` nos offsets `78..81`) e excluir logicamente o Produto `#3` (marcando a lápide `2A` / `'*'` em vermelho no offset `82`):
+
+![Painel CRUD e Mapa Visual do Vetor de Bytes](imagens/tp4-01-crud-mapa-bytes.png)
+
+### Estrutura Física por Segmentos e Vetor Bruto no `localStorage`
+
+Logo abaixo da grade contígua, o sistema detalha os intervalos de bytes de cada campo por registro e permite inspecionar o vetor de números inteiros (`-128..127`) gravado diretamente no `localStorage`:
+
+![Estrutura Física por Segmentos e conteúdo bruto no localStorage](imagens/tp4-02-segmentos-localstorage.png)
+
+---
+
+## 5. Classes criadas e utilizadas
+
+```
+TP4/
+├── index.html            Estrutura semântica da página e controles do CRUD
+├── style.css             Estilização responsiva e paleta de cores por campo binário
+├── ByteStream.js         Biblioteca de conversão primitivos ↔ Int8Array fornecida pelo professor
+├── Produto.js            Classe Produto (validação, serialização, deserialização e mapa de offsets)
+├── ArquivoProdutos.js    Classe ArquivoProdutos (CRUD, busca, compactação e inspeção sobre Int8Array)
+└── app.js                Classe ControladorVisualizacao (eventos de tela e renderização dos bytes)
+```
+
+| Classe / Módulo | Arquivo | Responsabilidade |
+|---|---|---|
+| `ByteStream` | `ByteStream.js` | Biblioteca fornecida pelo Prof. Marcos Kutova para converter tipos primitivos, `String` UTF-8 e `Date` em `Int8Array` big-endian e vice-versa. |
+| `Produto` | `Produto.js` | **Criada.** Modela a entidade, valida limites dos tipos (`short`, UTF-8, `Date`), serializa em `toByteArray()`, reconstrói em `fromByteArray()` e calcula os intervalos exatos de bytes de cada atributo em `descreverCampos()`. |
+| `ArquivoProdutos` | `ArquivoProdutos.js` | **Criada.** Gerencia o vetor de bytes no `localStorage` (`lerBytes`, `salvarBytes`, `limpar`) e executa `create`, `read`, `search`, `update`, `delete`, `compactar` e `inspecionarEstrutura` exclusivamente sobre o `Int8Array`. |
+| `ControladorVisualizacao` | `app.js` | **Criada.** Conecta os formulários às operações de `ArquivoProdutos`, alterna a visualização entre Hexadecimal (`00..FF`) e `Int8` (`-128..127`), atualiza o inspetor de bytes e renderiza a grade colorida e os segmentos físicos. |
+
+---
+
+## 6. Operações especiais implementadas
+
+1. **Persistência exclusiva em vetor de bytes (`localStorage`)**  
+   `ArquivoProdutos.salvarBytes()` grava apenas `JSON.stringify(Array.from(int8Array))` no `localStorage`, e `lerBytes()` reconstrói o `Int8Array` a cada operação. Nenhuma lista de objetos fica armazenada: até a tabela de consulta é montada em tempo real varrendo o vetor de bytes do offset `4` até o final.
+
+2. **Inclusão sequencial com atualização de cabeçalho (`create`)**  
+   Lê `ultimoId` nos bytes `0..3` com `ByteStream.readInt`, calcula `novoId = ultimoId + 1`, reescreve o cabeçalho nos bytes `0..3` e anexa `[lápide ' ', tamanho short, bytes do Produto]` ao final do `Int8Array`.
+
+3. **Alteração com tratamento de tamanho variável (`update`)**  
+   * **Atualização *in-place* (`novoCorpo.length <= tamanhoSlot`)**: quando o registro alterado cabe no espaço original, os novos bytes sobrescrevem o corpo no mesmo endereço, o indicador `tamanhoSlot` é mantido e os bytes excedentes do slot são zerados (`0x00`) e destacados em cinza como **sobra / fragmentação interna**.
+   * **Realocação no fim do arquivo (`novoCorpo.length > tamanhoSlot`)**: quando o nome do produto cresce e o registro não cabe no slot atual, o byte da lápide do registro antigo recebe `'*'` (`42` / `0x2A`) e o novo registro completo é gravado ao final do vetor de bytes.
+
+4. **Exclusão lógica por lápide (`delete`)**  
+   Percorre os registros saltando de slot em slot (`offset += 3 + tamanhoSlot`) até localizar o `id` ativo e substitui apenas o byte da lápide por `'*'` (`0x2A`). Os bytes antigos permanecem visíveis de forma esmaecida no mapa para demonstrar aos alunos que a exclusão lógica não apaga imediatamente o conteúdo físico do disco.
+
+5. **Compactação / Reorganização física (`compactar`)**  
+   Reconstrói um novo `Int8Array` mantendo o `ultimoId` do cabeçalho e copiando apenas os registros com lápide ativa (`' '`), re-serializados sem sobras internas, eliminando a fragmentação deixada por exclusões e alterações.
+
+6. **Inspeção visual interativa byte a byte (`inspecionarEstrutura`)**  
+   Cada byte recebe uma cor correspondente ao seu papel (cabeçalho, lápide ativa/excluída, indicador de tamanho, `id`, prefixo UTF-8, texto UTF-8, `preco`, `estoque`, `dataCadastro`, `ativo`, sobra ou corpo excluído). Ao passar o mouse ou clicar sobre qualquer célula, o inspetor exibe seu offset decimal, valor em hexadecimal, valor `Int8` com sinal e o valor decodificado do campo.
+
+---
+
+## 7. Avaliação extensionista com usuários
+
+### Perspectiva extensionista e público-alvo
+
+O projeto foi concebido como recurso didático aberto para estudantes do curso de **Ciência da Computação da PUC Minas (Coração Eucarístico)** e de outras instituições que cursam ou já cursaram **Algoritmos e Estruturas de Dados III**, apoiando a visualização prática de conceitos abstratos de manipulação de arquivos binários (cabeçalho, lápides, indicadores de tamanho, codificação UTF-8/big-endian e fragmentação).
+
+### Roteiro de teste aplicado aos usuários
+
+Os estudantes convidados executaram individualmente as seguintes tarefas na aplicação:
+
+1. Clique em **Limpar arquivo** e observe no mapa que restam apenas os **4 bytes amarelos do cabeçalho** (`00 00 00 00`, `ultimoId = 0`).
+2. **Cadastre** o produto `Caderno Universitário`, preço `34.90`, estoque `50`, data `10/02/2026` e marque como ativo. Observe os bytes criados, identificando a lápide `' '` (`0x20`), o tamanho do registro e os bytes UTF-8 do nome (incluindo o caractere acentuado `á` ocupando 2 bytes em UTF-8).
+3. Cadastre um segundo produto chamado `Caneta Azul`, preço `4.50`, estoque `120`, data `12/02/2026`.
+4. Use o campo de **Busca** para localizar `Caderno`, clique no botão **Bytes** da linha encontrada e passe o mouse sobre os bytes laranjas para conferir o campo `preco (double)`.
+5. Clique em **Alterar** no produto `Caderno Universitário`, reduza o nome para `Caderno` e salve. Observe no mapa os bytes cinzas de **sobra / fragmentação** criados ao final do mesmo slot (*atualização in-place*).
+6. Clique novamente em **Alterar** nesse mesmo produto, mude o nome para `Caderno Universitário Capa Dura 10 Matérias` e salve. Observe que o slot antigo recebeu a **lápide vermelha `'*'` (`0x2A`)** e o registro atualizado foi realocado no fim do vetor de bytes.
+7. **Exclua** o produto `Caneta Azul`, observe sua lápide mudar para `'*'` e, por fim, clique em **Compactar arquivo** para remover fisicamente os espaços inativos.
+
+### Questionário de Utilidade e Usabilidade (Escala Likert)
+
+Após concluir o roteiro, cada participante avaliou as 7 afirmativas abaixo na escala de **1 (Discordo totalmente)** a **5 (Concordo totalmente)**:
+
+1. *(Utilidade)* A visualização colorida do vetor de bytes me ajudou a compreender melhor como cabeçalho, lápide, indicador de tamanho e campos ficam dispostos em um arquivo binário.
+2. *(Utilidade)* A diferença visual entre alteração no próprio espaço (*in-place* com sobra) e realocação no fim do arquivo facilitou o entendimento de registros de tamanho variável.
+3. *(Utilidade)* Inspecionar os bytes em Hexadecimal e `Int8` junto ao vetor salvo no `localStorage` tornou claro como tipos primitivos e strings UTF-8 são serializados.
+4. *(Usabilidade)* As operações principais (incluir, buscar, alterar, excluir e compactar) são fáceis de localizar e usar sem treinamento prévio.
+5. *(Usabilidade)* As cores da legenda, o inspetor de bytes e as mensagens de retorno do sistema são claros e não geram dúvidas.
+6. *(Usabilidade)* A interface é intuitiva mesmo no primeiro contato com a ferramenta.
+7. *(Satisfação geral)* De modo geral, recomendo esta ferramenta como material de apoio para futuros alunos de AEDs III.
+
+### Resultados da avaliação com alunos
+
+> **Atenção (preencher após aplicar o formulário aos ≥ 10 alunos de AEDs III):** substitua os campos `[PREENCHER]` abaixo pelas médias reais obtidas antes da entrega final no APC e no GitHub.
+
+| Item | Afirmação resumida | Dimensão | Média das respostas (1 a 5) |
+|---|---|---|---|
+| 1 | Compreensão da estrutura física do arquivo binário | Utilidade | `[PREENCHER]` |
+| 2 | Entendimento de alteração *in-place*, lápide e fragmentação | Utilidade | `[PREENCHER]` |
+| 3 | Clareza na serialização de tipos e UTF-8 em bytes | Utilidade | `[PREENCHER]` |
+| 4 | Facilidade de uso das funções do CRUD | Usabilidade | `[PREENCHER]` |
+| 5 | Clareza da legenda de cores, inspetor e mensagens | Usabilidade | `[PREENCHER]` |
+| 6 | Intuitividade no primeiro uso | Usabilidade | `[PREENCHER]` |
+| 7 | Satisfação geral e recomendação para a disciplina | Geral | `[PREENCHER]` |
+
+**Análise dos resultados (`[AJUSTAR COM BASE NAS RESPOSTAS COLETADAS]`):**  
+*Descreva aqui em um parágrafo a percepção dos estudantes avaliados (mínimo de 10 alunos que cursam ou cursaram AEDs III), destacando os pontos mais elogiados na compreensão do vetor de bytes e eventuais sugestões de melhoria de interface identificadas durante os testes.*
+
+---
+
+## 8. Checklist oficial
+
+> **Atenção antes de entregar:** atualize os dois itens marcados com `[ATUALIZAR ANTES DA ENTREGA]` assim que gravar o vídeo e submeter o relatório no APC.
+
+* **A página web com a visualização interativa do CRUD de produtos foi criada?**  
+  **Sim.** A aplicação permite incluir, consultar/buscar, alterar, excluir e compactar produtos operando exclusivamente sobre um vetor de bytes (`Int8Array`) salvo no `localStorage`, exibindo um mapa colorido interativo de todos os bytes e campos.
+
+* **Há um vídeo de até 5 minutos demonstrando o uso da visualização?**  
+  **[ATUALIZAR ANTES DA ENTREGA: Sim / Não]** — Assim que gravar o vídeo narrado de até 3 minutos demonstrando inserção, consulta, alteração, exclusão e visualização dos bytes, cole o link no topo deste `README.md` e troque esta resposta para **Sim**.
+
+* **O trabalho foi criado apenas com HTML, CSS e JS?**  
+  **Sim.** Todo o sistema foi construído exclusivamente com HTML5 (`index.html`), CSS3 (`style.css`) e JavaScript puro (`ByteStream.js`, `Produto.js`, `ArquivoProdutos.js` e `app.js`), sem frameworks ou bibliotecas externas.
+
+* **O relatório do trabalho foi entregue no APC?**  
+  **[ATUALIZAR ANTES DA ENTREGA: Sim / Não]** — Troque para **Sim** após preencher a tabela de avaliação com pelo menos 10 alunos e enviar o relatório no APC.
+
+* **O trabalho está completo e funcionando sem erros de execução?**  
+  **Sim.** Todas as operações de inclusão, busca por ID/nome, alteração *in-place*, alteração com realocação por estouro de slot, exclusão lógica por lápide (`'*'`), compactação física e persistência no `localStorage` foram validadas sem erros no console.
+
+* **O trabalho é original e não a cópia de um trabalho de outro grupo?**  
+  **Sim.** O código e a interface foram desenvolvidos originalmente para o grupo, utilizando apenas a biblioteca `ByteStream.js` fornecida pelo professor na disciplina.
