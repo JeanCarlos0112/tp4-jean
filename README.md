@@ -8,7 +8,7 @@
 
 Prof. Marcos André S. Kutova · 2º semestre de 2026
 
-**Vídeo de demonstração:** `[INSERIR LINK DO VÍDEO AQUI ANTES DA ENTREGA]`
+**Vídeo de demonstração:** `https://youtu.be/cx7ybGoBI1Y`
 
 </div>
 
