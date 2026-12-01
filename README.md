@@ -8,7 +8,7 @@
 
 Prof. Marcos André S. Kutova · 2º semestre de 2026
 
-**Vídeo de demonstração:** `https://youtu.be/cx7ybGoBI1Y`
+**Aplicação online:** [nxtbhz.github.io/tp4](https://nxtbhz.github.io/tp4/) · **Vídeo de demonstração:** [youtu.be/cx7ybGoBI1Y](https://youtu.be/cx7ybGoBI1Y) · **Formulário de avaliação:** [forms.gle/Ex7aS9XeBdRHeMmr8](https://forms.gle/Ex7aS9XeBdRHeMmr8)
 
 </div>
 
@@ -48,7 +48,9 @@ A aplicação implementa o **CRUD completo (inclusão, consulta/busca, alteraç�
 
 ## 2. Como executar
 
-Por utilizar apenas HTML, CSS e JavaScript nativos sem empacotadores ou dependências externas, basta abrir o arquivo `index.html` diretamente em qualquer navegador moderno (duplo clique) ou servi-lo localmente:
+A forma mais simples é acessar a versão publicada no GitHub Pages: **https://nxtbhz.github.io/tp4/**. Cada navegador mantém o seu próprio vetor de bytes no `localStorage`, então os testes de um usuário não interferem nos de outro.
+
+Por utilizar apenas HTML, CSS e JavaScript nativos sem empacotadores ou dependências externas, também é possível abrir o arquivo `index.html` diretamente em qualquer navegador moderno (duplo clique) ou servi-lo localmente:
 
 ```bash
 # Opção 1: abrir diretamente no navegador
@@ -155,9 +157,30 @@ TP4/
 
 O projeto foi concebido como recurso didático aberto para estudantes do curso de **Ciência da Computação da PUC Minas (Coração Eucarístico)** e de outras instituições que cursam ou já cursaram **Algoritmos e Estruturas de Dados III**, apoiando a visualização prática de conceitos abstratos de manipulação de arquivos binários (cabeçalho, lápides, indicadores de tamanho, codificação UTF-8/big-endian e fragmentação).
 
+Seguindo o plano de trabalho cadastrado no APC:
+
+* **Necessidade:** os alunos precisam de soluções de visualização para compreender melhor como as estruturas de dados da disciplina são armazenadas em arquivo.
+* **Público-alvo:** alunos de cursos de computação que cursam ou já cursaram AEDs III e precisam de mais clareza para entender o funcionamento dessas estruturas.
+* **Beneficiários diretos:** cerca de 35 alunos do curso de Ciência da Computação do Coração Eucarístico.
+* **Intervenção:** desenvolvimento e publicação da aplicação web de visualização ([nxtbhz.github.io/tp4](https://nxtbhz.github.io/tp4/)) e teste com pelo menos 10 alunos que cursam ou já cursaram AEDs III, com avaliação da percepção de utilidade e usabilidade.
+
+### Cronograma
+
+| Atividade | Período | Situação |
+|---|---|---|
+| 1 — Construção da visualização | 16/10/2026 a 17/11/2026 | Concluída (aplicação publicada no GitHub Pages) |
+| 2 — Avaliação de usabilidade | 18/11/2026 a 01/12/2026 | Em andamento (formulário divulgado aos alunos) |
+| 3 — Elaboração do relatório da atividade no APC | 02/12/2026 a 15/12/2026 | Prevista |
+
+### Procedimento de avaliação
+
+1. O participante acessa a aplicação online em **https://nxtbhz.github.io/tp4/** (computador ou celular; nada precisa ser instalado).
+2. Executa, sem treinamento prévio, as tarefas do roteiro de teste abaixo.
+3. Responde ao formulário **https://forms.gle/Ex7aS9XeBdRHeMmr8**, com as afirmativas em escala Likert e um campo aberto para comentários e sugestões.
+
 ### Roteiro de teste aplicado aos usuários
 
-Os estudantes convidados executaram individualmente as seguintes tarefas na aplicação:
+Os estudantes convidados executam individualmente as seguintes tarefas na aplicação:
 
 1. Clique em **Limpar arquivo** e observe no mapa que restam apenas os **4 bytes amarelos do cabeçalho** (`00 00 00 00`, `ultimoId = 0`).
 2. **Cadastre** o produto `Caderno Universitário`, preço `34.90`, estoque `50`, data `10/02/2026` e marque como ativo. Observe os bytes criados, identificando a lápide `' '` (`0x20`), o tamanho do registro e os bytes UTF-8 do nome (incluindo o caractere acentuado `á` ocupando 2 bytes em UTF-8).
@@ -167,55 +190,58 @@ Os estudantes convidados executaram individualmente as seguintes tarefas na apli
 6. Clique novamente em **Alterar** nesse mesmo produto, mude o nome para `Caderno Universitário Capa Dura 10 Matérias` e salve. Observe que o slot antigo recebeu a **lápide vermelha `'*'` (`0x2A`)** e o registro atualizado foi realocado no fim do vetor de bytes.
 7. **Exclua** o produto `Caneta Azul`, observe sua lápide mudar para `'*'` e, por fim, clique em **Compactar arquivo** para remover fisicamente os espaços inativos.
 
+> O roteiro foi conferido pelo grupo antes da divulgação: no passo 5 o registro permanece no endereço `4` com 15 bytes de sobra; no passo 6 ele é realocado para o endereço `85`; após o passo 7, a compactação reduz o arquivo de 154 para 73 bytes, mantendo apenas o produto alterado.
+
 ### Questionário de Utilidade e Usabilidade (Escala Likert)
 
-Após concluir o roteiro, cada participante avaliou as 7 afirmativas abaixo na escala de **1 (Discordo totalmente)** a **5 (Concordo totalmente)**:
+Após concluir o roteiro, cada participante avalia as afirmativas abaixo, exatamente como aparecem no formulário, na escala **1 — Discordo totalmente · 2 — Discordo · 3 — Neutro · 4 — Concordo · 5 — Concordo totalmente**:
 
-1. *(Utilidade)* A visualização colorida do vetor de bytes me ajudou a compreender melhor como cabeçalho, lápide, indicador de tamanho e campos ficam dispostos em um arquivo binário.
-2. *(Utilidade)* A diferença visual entre alteração no próprio espaço (*in-place* com sobra) e realocação no fim do arquivo facilitou o entendimento de registros de tamanho variável.
-3. *(Utilidade)* Inspecionar os bytes em Hexadecimal e `Int8` junto ao vetor salvo no `localStorage` tornou claro como tipos primitivos e strings UTF-8 são serializados.
-4. *(Usabilidade)* As operações principais (incluir, buscar, alterar, excluir e compactar) são fáceis de localizar e usar sem treinamento prévio.
-5. *(Usabilidade)* As cores da legenda, o inspetor de bytes e as mensagens de retorno do sistema são claros e não geram dúvidas.
-6. *(Usabilidade)* A interface é intuitiva mesmo no primeiro contato com a ferramenta.
-7. *(Satisfação geral)* De modo geral, recomendo esta ferramenta como material de apoio para futuros alunos de AEDs III.
+| Item | Afirmativa | Dimensão |
+|---|---|---|
+| 1 | A aplicação me ajuda a compreender como estruturas de dados são armazenadas em arquivos binários. | Utilidade |
+| 2 | A visualização dos dados em vetor de bytes facilita o entendimento das operações de baixo nível. | Utilidade |
+| 3 | As funções principais de incluir, consultar, alterar e excluir produtos são fáceis de encontrar e usar. | Usabilidade |
+| 4 | As mensagens exibidas pelo sistema (de sucesso ou erro) são claras e úteis durante a manipulação dos registros. | Usabilidade |
+| 5 | A aplicação é intuitiva, mesmo para quem a usa pela primeira vez sem treinamento prévio. | Usabilidade |
+| 6 | A representação visual por cores para identificar os registros e campos no vetor de bytes é eficiente. | Utilidade |
+| 7 | De modo geral, estou satisfeito(a) com a experiência de uso da aplicação desenvolvida. | Satisfação geral |
+
+O formulário também traz dois campos opcionais: nome completo e comentários ou sugestões de melhoria.
 
 ### Resultados da avaliação com alunos
 
-> **Atenção (preencher após aplicar o formulário aos ≥ 10 alunos de AEDs III):** substitua os campos `[PREENCHER]` abaixo pelas médias reais obtidas antes da entrega final no APC e no GitHub.
+**Situação: coleta em andamento.** O formulário foi divulgado em 30/11/2026 a alunos de Computação que cursam ou já cursaram AEDs III. As médias serão calculadas a partir das respostas reais assim que houver pelo menos 10 participantes e registradas nesta seção e no relatório do APC (atividade 3 do cronograma).
 
-| Item | Afirmação resumida | Dimensão | Média das respostas (1 a 5) |
+| Item | Afirmativa resumida | Dimensão | Média (1 a 5) |
 |---|---|---|---|
-| 1 | Compreensão da estrutura física do arquivo binário | Utilidade | `[PREENCHER]` |
-| 2 | Entendimento de alteração *in-place*, lápide e fragmentação | Utilidade | `[PREENCHER]` |
-| 3 | Clareza na serialização de tipos e UTF-8 em bytes | Utilidade | `[PREENCHER]` |
-| 4 | Facilidade de uso das funções do CRUD | Usabilidade | `[PREENCHER]` |
-| 5 | Clareza da legenda de cores, inspetor e mensagens | Usabilidade | `[PREENCHER]` |
-| 6 | Intuitividade no primeiro uso | Usabilidade | `[PREENCHER]` |
-| 7 | Satisfação geral e recomendação para a disciplina | Geral | `[PREENCHER]` |
+| 1 | Compreensão do armazenamento em arquivos binários | Utilidade | em coleta |
+| 2 | Vetor de bytes e operações de baixo nível | Utilidade | em coleta |
+| 3 | Facilidade de uso das funções do CRUD | Usabilidade | em coleta |
+| 4 | Clareza das mensagens do sistema | Usabilidade | em coleta |
+| 5 | Intuitividade no primeiro uso | Usabilidade | em coleta |
+| 6 | Eficiência da representação por cores | Utilidade | em coleta |
+| 7 | Satisfação geral | Geral | em coleta |
 
-**Análise dos resultados (`[AJUSTAR COM BASE NAS RESPOSTAS COLETADAS]`):**  
-*Descreva aqui em um parágrafo a percepção dos estudantes avaliados (mínimo de 10 alunos que cursam ou cursaram AEDs III), destacando os pontos mais elogiados na compreensão do vetor de bytes e eventuais sugestões de melhoria de interface identificadas durante os testes.*
+A análise dos resultados, com os pontos mais bem avaliados, as dificuldades relatadas e as melhorias sugeridas para uma próxima versão, será escrita a partir dessas respostas.
 
 ---
 
 ## 8. Checklist oficial
 
-> **Atenção antes de entregar:** atualize os dois itens marcados com `[ATUALIZAR ANTES DA ENTREGA]` assim que gravar o vídeo e submeter o relatório no APC.
-
 * **A página web com a visualização interativa do CRUD de produtos foi criada?**  
-  **Sim.** A aplicação permite incluir, consultar/buscar, alterar, excluir e compactar produtos operando exclusivamente sobre um vetor de bytes (`Int8Array`) salvo no `localStorage`, exibindo um mapa colorido interativo de todos os bytes e campos.
+  **Sim.** A aplicação permite incluir, consultar/buscar, alterar, excluir e compactar produtos operando exclusivamente sobre um vetor de bytes (`Int8Array`) salvo no `localStorage`, exibindo um mapa colorido interativo de todos os bytes e campos. Está publicada em https://nxtbhz.github.io/tp4/.
 
 * **Há um vídeo de até 5 minutos demonstrando o uso da visualização?**  
-  **[ATUALIZAR ANTES DA ENTREGA: Sim / Não]** — Assim que gravar o vídeo narrado de até 3 minutos demonstrando inserção, consulta, alteração, exclusão e visualização dos bytes, cole o link no topo deste `README.md` e troque esta resposta para **Sim**.
+  **Sim.** O vídeo de demonstração, com captura de tela e narração, está publicado em https://youtu.be/cx7ybGoBI1Y.
 
 * **O trabalho foi criado apenas com HTML, CSS e JS?**  
   **Sim.** Todo o sistema foi construído exclusivamente com HTML5 (`index.html`), CSS3 (`style.css`) e JavaScript puro (`ByteStream.js`, `Produto.js`, `ArquivoProdutos.js` e `app.js`), sem frameworks ou bibliotecas externas.
 
 * **O relatório do trabalho foi entregue no APC?**  
-  **[ATUALIZAR ANTES DA ENTREGA: Sim / Não]** — Troque para **Sim** após preencher a tabela de avaliação com pelo menos 10 alunos e enviar o relatório no APC.
+  **Não, ainda não.** Pelo cronograma do plano de trabalho no APC, a avaliação com usuários vai até 01/12/2026 e o relatório é elaborado entre 02/12 e 15/12/2026. O relatório será enviado no APC com os resultados reais do formulário, e este item será atualizado quando isso acontecer.
 
 * **O trabalho está completo e funcionando sem erros de execução?**  
-  **Sim.** Todas as operações de inclusão, busca por ID/nome, alteração *in-place*, alteração com realocação por estouro de slot, exclusão lógica por lápide (`'*'`), compactação física e persistência no `localStorage` foram validadas sem erros no console.
+  **Sim, quanto à aplicação.** Todas as operações de inclusão, busca por ID/nome, alteração *in-place*, alteração com realocação por estouro de slot, exclusão lógica por lápide (`'*'`), compactação física e persistência no `localStorage` foram validadas sem erros, inclusive executando o roteiro de teste da seção 7. A etapa de avaliação com usuários ainda está em andamento (ver seção 7).
 
 * **O trabalho é original e não a cópia de um trabalho de outro grupo?**  
-  **Sim.** O código e a interface foram desenvolvidos originalmente para o grupo, utilizando apenas a biblioteca `ByteStream.js` fornecida pelo professor na disciplina.
+  **Sim.** O código e a interface foram desenvolvidos originalmente pelo grupo, utilizando apenas a biblioteca `ByteStream.js` fornecida pelo professor na disciplina.
