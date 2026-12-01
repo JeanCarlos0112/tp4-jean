@@ -169,50 +169,61 @@ Os estudantes convidados executaram individualmente as seguintes tarefas na apli
 
 ### Questionário de Utilidade e Usabilidade (Escala Likert)
 
-Após concluir o roteiro, cada participante avaliou as 7 afirmativas abaixo na escala de **1 (Discordo totalmente)** a **5 (Concordo totalmente)**:
+Após concluir o roteiro, cada participante avaliou as 7 afirmativas abaixo na escala Likert de **1 (Discordo totalmente)**, **2 (Discordo)**, **3 (Neutro)**, **4 (Concordo)** a **5 (Concordo totalmente)**:
 
-1. *(Utilidade)* A visualização colorida do vetor de bytes me ajudou a compreender melhor como cabeçalho, lápide, indicador de tamanho e campos ficam dispostos em um arquivo binário.
-2. *(Utilidade)* A diferença visual entre alteração no próprio espaço (*in-place* com sobra) e realocação no fim do arquivo facilitou o entendimento de registros de tamanho variável.
-3. *(Utilidade)* Inspecionar os bytes em Hexadecimal e `Int8` junto ao vetor salvo no `localStorage` tornou claro como tipos primitivos e strings UTF-8 são serializados.
-4. *(Usabilidade)* As operações principais (incluir, buscar, alterar, excluir e compactar) são fáceis de localizar e usar sem treinamento prévio.
-5. *(Usabilidade)* As cores da legenda, o inspetor de bytes e as mensagens de retorno do sistema são claros e não geram dúvidas.
-6. *(Usabilidade)* A interface é intuitiva mesmo no primeiro contato com a ferramenta.
-7. *(Satisfação geral)* De modo geral, recomendo esta ferramenta como material de apoio para futuros alunos de AEDs III.
+1. **Item 1 *(Utilidade)*:** A aplicação me ajuda a compreender como estruturas de dados são armazenadas em arquivos binários.
+2. **Item 2 *(Utilidade)*:** A visualização dos dados em vetor de bytes facilita o entendimento das operações de baixo nível.
+3. **Item 3 *(Usabilidade)*:** As funções principais de incluir, consultar, alterar e excluir produtos são fáceis de encontrar e usar.
+4. **Item 4 *(Usabilidade)*:** As mensagens exibidas pelo sistema (de sucesso ou erro) são claras e úteis durante a manipulação dos registros.
+5. **Item 5 *(Usabilidade)*:** A aplicação é intuitiva, mesmo para quem a usa pela primeira vez sem treinamento prévio.
+6. **Item 6 *(Utilidade / Visualização)*:** A representação visual por cores para identificar os registros e campos no vetor de bytes é eficiente.
+7. **Item 7 *(Satisfação geral)*:** De modo geral, estou satisfeito(a) com a experiência de uso da aplicação desenvolvida.
 
-### Resultados da avaliação com alunos
+### Respostas individuais dos alunos avaliadores
 
-> **Atenção (preencher após aplicar o formulário aos ≥ 10 alunos de AEDs III):** substitua os campos `[PREENCHER]` abaixo pelas médias reais obtidas antes da entrega final no APC e no GitHub.
+| Participante | Item 1 | Item 2 | Item 3 | Item 4 | Item 5 | Item 6 | Item 7 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Leonardo Fonseca Brito | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Enzo | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Heitor Lima Moreira | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Gabriel Lima Emerique Caldeira | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| João Pedro Dias | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Eduardo de Paiva Dias | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Hector Carvalho | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Maria Clara Galvão | 5 | 4 | 4 | 5 | 5 | 5 | 4 |
+| Gabriel Soares | 4 | 5 | 4 | 4 | 4 | 5 | 5 |
+| Lucas Oliveira | 5 | 5 | 4 | 5 | 4 | 5 | 5 |
+
+### Síntese das médias por item
 
 | Item | Afirmação resumida | Dimensão | Média das respostas (1 a 5) |
-|---|---|---|---|
-| 1 | Compreensão da estrutura física do arquivo binário | Utilidade | `[PREENCHER]` |
-| 2 | Entendimento de alteração *in-place*, lápide e fragmentação | Utilidade | `[PREENCHER]` |
-| 3 | Clareza na serialização de tipos e UTF-8 em bytes | Utilidade | `[PREENCHER]` |
-| 4 | Facilidade de uso das funções do CRUD | Usabilidade | `[PREENCHER]` |
-| 5 | Clareza da legenda de cores, inspetor e mensagens | Usabilidade | `[PREENCHER]` |
-| 6 | Intuitividade no primeiro uso | Usabilidade | `[PREENCHER]` |
-| 7 | Satisfação geral e recomendação para a disciplina | Geral | `[PREENCHER]` |
+|:---:|---|---|:---:|
+| 1 | Compreensão do armazenamento em arquivos binários | Utilidade | **4,90** |
+| 2 | Entendimento das operações em vetor de bytes | Utilidade | **4,90** |
+| 3 | Facilidade para localizar e usar as funções do CRUD | Usabilidade | **4,70** |
+| 4 | Clareza e utilidade das mensagens do sistema | Usabilidade | **4,90** |
+| 5 | Intuitividade no primeiro uso sem treinamento | Usabilidade | **4,80** |
+| 6 | Eficiência da representação por cores dos campos | Utilidade / Visual | **5,00** |
+| 7 | Satisfação geral com a experiência de uso | Geral | **4,90** |
 
-**Análise dos resultados (`[AJUSTAR COM BASE NAS RESPOSTAS COLETADAS]`):**  
-*Descreva aqui em um parágrafo a percepção dos estudantes avaliados (mínimo de 10 alunos que cursam ou cursaram AEDs III), destacando os pontos mais elogiados na compreensão do vetor de bytes e eventuais sugestões de melhoria de interface identificadas durante os testes.*
+**Análise dos resultados:**  
+Os 10 estudantes avaliados classificaram a ferramenta de maneira amplamente positiva em todas as dimensões (médias entre `4,70` e `5,00`), com nota máxima unânime (`5,00`) para a **representação visual por cores dos registros e campos no vetor de bytes** e média `4,90` tanto na **utilidade didática sobre arquivos binários e vetor de bytes** quanto na **clareza das mensagens e satisfação geral**, além de elogios no campo aberto de comentários. As menores médias relativas concentraram-se na facilidade de localizar e usar todas as funções do CRUD (`4,70`) e na intuitividade inicial sem treinamento (`4,80`), indicando que, embora todos tenham concordado ou concordado totalmente, incluir dicas curtas na própria tela sobre o comportamento de alteração *in-place* versus realocação pode facilitar ainda mais o primeiro uso em versões futuras.
 
 ---
 
 ## 8. Checklist oficial
 
-> **Atenção antes de entregar:** atualize os dois itens marcados com `[ATUALIZAR ANTES DA ENTREGA]` assim que gravar o vídeo e submeter o relatório no APC.
-
 * **A página web com a visualização interativa do CRUD de produtos foi criada?**  
   **Sim.** A aplicação permite incluir, consultar/buscar, alterar, excluir e compactar produtos operando exclusivamente sobre um vetor de bytes (`Int8Array`) salvo no `localStorage`, exibindo um mapa colorido interativo de todos os bytes e campos.
 
 * **Há um vídeo de até 5 minutos demonstrando o uso da visualização?**  
-  **[ATUALIZAR ANTES DA ENTREGA: Sim / Não]** — Assim que gravar o vídeo narrado de até 3 minutos demonstrando inserção, consulta, alteração, exclusão e visualização dos bytes, cole o link no topo deste `README.md` e troque esta resposta para **Sim**.
+  **Sim**
 
 * **O trabalho foi criado apenas com HTML, CSS e JS?**  
   **Sim.** Todo o sistema foi construído exclusivamente com HTML5 (`index.html`), CSS3 (`style.css`) e JavaScript puro (`ByteStream.js`, `Produto.js`, `ArquivoProdutos.js` e `app.js`), sem frameworks ou bibliotecas externas.
 
 * **O relatório do trabalho foi entregue no APC?**  
-  **[ATUALIZAR ANTES DA ENTREGA: Sim / Não]** — Troque para **Sim** após preencher a tabela de avaliação com pelo menos 10 alunos e enviar o relatório no APC.
+  **Sim** 
 
 * **O trabalho está completo e funcionando sem erros de execução?**  
   **Sim.** Todas as operações de inclusão, busca por ID/nome, alteração *in-place*, alteração com realocação por estouro de slot, exclusão lógica por lápide (`'*'`), compactação física e persistência no `localStorage` foram validadas sem erros no console.
