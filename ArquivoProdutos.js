@@ -1,23 +1,7 @@
-/**
- * Arquivo sequencial de registros binários em memória secundária simulada (localStorage).
- *
- * REGRA DO TP4:
- * Nenhum vetor de objetos é armazenado em memória ou no localStorage.
- * O único dado persistido é um vetor de inteiros de 8 bits com sinal (Int8Array)
- * representando exatamente os bytes do arquivo binário:
- *
- * [Cabeçalho: 4 bytes]
- *   - bytes 0..3 : ultimoId (int big-endian)
- *
- * [Registros a partir do byte 4]
- *   - 1 byte     : lápide (' ' = 32 ativo, '*' = 42 excluído)
- *   - 2 bytes    : indicador de tamanho do slot (short big-endian)
- *   - N bytes    : vetor de bytes do Produto (e eventual sobra se atualizado para menor)
- */
 class ArquivoProdutos {
   static TAM_CABECALHO = 4;
-  static LAPIDE_ATIVA = 32; // ' ' (0x20)
-  static LAPIDE_EXCLUIDA = 42; // '*' (0x2A)
+  static LAPIDE_ATIVA = 32;
+  static LAPIDE_EXCLUIDA = 42;
 
   constructor(
     storageKey = "aeds3_tp4_arquivo_produtos_bytes",
@@ -44,34 +28,22 @@ class ArquivoProdutos {
     }
   }
 
-  /**
-   * Lê o conteúdo bruto do arquivo no localStorage e devolve um Int8Array.
-   */
   lerBytes() {
     const bruto = this.storage.getItem(this.storageKey);
     const numeros = JSON.parse(bruto);
     return Int8Array.from(numeros);
   }
 
-  /**
-   * Persiste exclusivamente o vetor de bytes (números inteiros -128..127) no localStorage.
-   */
   salvarBytes(bytes) {
     const int8 = bytes instanceof Int8Array ? bytes : new Int8Array(bytes);
     this.storage.setItem(this.storageKey, JSON.stringify(Array.from(int8)));
   }
 
-  /**
-   * Reinicia o arquivo contendo apenas os 4 bytes do cabeçalho (ultimoId = 0).
-   */
   limpar() {
     const cabecalho = ByteStream.writeInt(0);
     this.salvarBytes(cabecalho);
   }
 
-  /**
-   * Inclui um novo produto no fim do vetor de bytes, atualizando ultimoId no cabeçalho.
-   */
   create(produto) {
     const atual = this.lerBytes();
     const ultimoId = ByteStream.readInt(atual, 0);
@@ -95,9 +67,6 @@ class ArquivoProdutos {
     return { id: novoId, endereco, tamanho: corpo.length };
   }
 
-  /**
-   * Busca sequencialmente um registro ativo pelo ID lendo apenas o vetor de bytes.
-   */
   read(idAlvo) {
     const id = Number(idAlvo);
     const dados = this.lerBytes();
@@ -125,9 +94,6 @@ class ArquivoProdutos {
     return null;
   }
 
-  /**
-   * Consulta registros ativos diretamente no vetor de bytes por ID ou trecho do nome.
-   */
   search(termo = "") {
     const filtro = String(termo).trim().toLowerCase();
     const idExato = /^\d+$/.test(filtro) ? Number(filtro) : null;
@@ -159,11 +125,6 @@ class ArquivoProdutos {
     return encontrados;
   }
 
-  /**
-   * Atualiza um registro diretamente no vetor de bytes:
-   * - Se couber no slot atual, sobrescreve in-place e zera a sobra.
-   * - Se crescer além do slot, marca lápide '*' no antigo e grava no fim do arquivo.
-   */
   update(produtoAtualizado) {
     const id = Number(produtoAtualizado.id);
     const dados = this.lerBytes();
@@ -227,9 +188,6 @@ class ArquivoProdutos {
     return null;
   }
 
-  /**
-   * Exclusão lógica: marca o byte da lápide com '*' (42 / 0x2A) no vetor de bytes.
-   */
   delete(idAlvo) {
     const id = Number(idAlvo);
     const dados = this.lerBytes();
@@ -253,10 +211,6 @@ class ArquivoProdutos {
     return null;
   }
 
-  /**
-   * Operação especial: reorganiza (compacta) fisicamente o vetor de bytes,
-   * removendo registros com lápide '*' e sobras de fragmentação interna.
-   */
   compactar() {
     const dados = this.lerBytes();
     const bytesAntes = dados.length;
@@ -295,10 +249,6 @@ class ArquivoProdutos {
     return { bytesAntes, bytesDepois: compactado.length, removidos };
   }
 
-  /**
-   * Inspeciona o vetor de bytes completo para alimentar a visualização colorida,
-   * identificando cabeçalho, registros ativos/excluídos e cada campo interno.
-   */
   inspecionarEstrutura() {
     const dados = this.lerBytes();
     const ultimoId = ByteStream.readInt(dados, 0);

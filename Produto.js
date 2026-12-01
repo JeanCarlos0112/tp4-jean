@@ -1,14 +1,3 @@
-/**
- * Entidade Produto serializada/deserializada exclusivamente via ByteStream.js.
- *
- * Layout do corpo do registro (big-endian, padrão Java DataOutputStream):
- *  - id           : int     (4 bytes)
- *  - nome         : String  (2 bytes tamanho UTF-8 + N bytes UTF-8)
- *  - preco        : double  (8 bytes IEEE 754)
- *  - estoque      : short   (2 bytes, 0..32767)
- *  - dataCadastro : Date    (4 bytes, dias desde 01/01/1970 UTC)
- *  - ativo        : boolean (1 byte, 1 = true, 0 = false)
- */
 class Produto {
   constructor({
     id = 0,
