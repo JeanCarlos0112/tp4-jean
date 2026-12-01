@@ -169,8 +169,8 @@ Seguindo o plano de trabalho cadastrado no APC:
 | Atividade | Período | Situação |
 |---|---|---|
 | 1 — Construção da visualização | 16/10/2026 a 17/11/2026 | Concluída (aplicação publicada no GitHub Pages) |
-| 2 — Avaliação de usabilidade | 18/11/2026 a 01/12/2026 | Em andamento (formulário divulgado aos alunos) |
-| 3 — Elaboração do relatório da atividade no APC | 02/12/2026 a 15/12/2026 | Prevista |
+| 2 — Avaliação de usabilidade | 18/11/2026 a 01/12/2026 | Concluída (10 participantes; resultados abaixo) |
+| 3 — Elaboração do relatório da atividade no APC | 02/12/2026 a 15/12/2026 | Em preparação |
 
 ### Procedimento de avaliação
 
@@ -203,26 +203,44 @@ Após concluir o roteiro, cada participante avalia as afirmativas abaixo, exatam
 | 3 | As funções principais de incluir, consultar, alterar e excluir produtos são fáceis de encontrar e usar. | Usabilidade |
 | 4 | As mensagens exibidas pelo sistema (de sucesso ou erro) são claras e úteis durante a manipulação dos registros. | Usabilidade |
 | 5 | A aplicação é intuitiva, mesmo para quem a usa pela primeira vez sem treinamento prévio. | Usabilidade |
-| 6 | A representação visual por cores para identificar os registros e campos no vetor de bytes é eficiente. | Utilidade |
+| 6 | A representação visual por cores para identificar os registros e campos no vetor de bytes é eficiente. | Utilidade / Visualização |
 | 7 | De modo geral, estou satisfeito(a) com a experiência de uso da aplicação desenvolvida. | Satisfação geral |
 
 O formulário também traz dois campos opcionais: nome completo e comentários ou sugestões de melhoria.
 
 ### Resultados da avaliação com alunos
 
-**Situação: coleta em andamento.** O formulário foi divulgado em 30/11/2026 a alunos de Computação que cursam ou já cursaram AEDs III. As médias serão calculadas a partir das respostas reais assim que houver pelo menos 10 participantes e registradas nesta seção e no relatório do APC (atividade 3 do cronograma).
+Participaram **10 alunos**, que executaram o roteiro de teste e responderam ao formulário.
 
-| Item | Afirmativa resumida | Dimensão | Média (1 a 5) |
-|---|---|---|---|
-| 1 | Compreensão do armazenamento em arquivos binários | Utilidade | em coleta |
-| 2 | Vetor de bytes e operações de baixo nível | Utilidade | em coleta |
-| 3 | Facilidade de uso das funções do CRUD | Usabilidade | em coleta |
-| 4 | Clareza das mensagens do sistema | Usabilidade | em coleta |
-| 5 | Intuitividade no primeiro uso | Usabilidade | em coleta |
-| 6 | Eficiência da representação por cores | Utilidade | em coleta |
-| 7 | Satisfação geral | Geral | em coleta |
+#### Respostas individuais
 
-A análise dos resultados, com os pontos mais bem avaliados, as dificuldades relatadas e as melhorias sugeridas para uma próxima versão, será escrita a partir dessas respostas.
+| Participante | Item 1 | Item 2 | Item 3 | Item 4 | Item 5 | Item 6 | Item 7 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Leonardo Fonseca Brito | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Enzo | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Heitor Lima Moreira | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Gabriel Lima Emerique Caldeira | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| João Pedro Dias | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Eduardo de Paiva Dias | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Hector Carvalho | 5 | 5 | 5 | 5 | 5 | 5 | 5 |
+| Maria Clara Galvão | 5 | 4 | 4 | 5 | 5 | 5 | 4 |
+| Gabriel Soares | 4 | 5 | 4 | 4 | 4 | 5 | 5 |
+| Lucas Oliveira | 5 | 5 | 4 | 5 | 4 | 5 | 5 |
+
+#### Médias por item
+
+| Item | Afirmação resumida | Dimensão | Média das respostas (1 a 5) |
+|:---:|---|---|:---:|
+| 1 | Compreensão do armazenamento em arquivos binários | Utilidade | **4,90** |
+| 2 | Entendimento das operações em vetor de bytes | Utilidade | **4,90** |
+| 3 | Facilidade para localizar e usar as funções do CRUD | Usabilidade | **4,70** |
+| 4 | Clareza e utilidade das mensagens do sistema | Usabilidade | **4,90** |
+| 5 | Intuitividade no primeiro uso sem treinamento | Usabilidade | **4,80** |
+| 6 | Eficiência da representação por cores dos campos | Utilidade / Visual | **5,00** |
+| 7 | Satisfação geral com a experiência de uso | Geral | **4,90** |
+
+**Análise dos resultados:**  
+Os 10 estudantes avaliados classificaram a ferramenta de maneira amplamente positiva em todas as dimensões (médias entre `4,70` e `5,00`), com nota máxima unânime (`5,00`) para a **representação visual por cores dos registros e campos no vetor de bytes** e média `4,90` tanto na **utilidade didática sobre arquivos binários e vetor de bytes** quanto na **clareza das mensagens e satisfação geral**, além de elogios no campo aberto de comentários. As menores médias relativas concentraram-se na facilidade de localizar e usar todas as funções do CRUD (`4,70`) e na intuitividade inicial sem treinamento (`4,80`), indicando que, embora todos tenham concordado ou concordado totalmente, incluir dicas curtas na própria tela sobre o comportamento de alteração *in-place* versus realocação pode facilitar ainda mais o primeiro uso em versões futuras.
 
 ---
 
@@ -238,10 +256,10 @@ A análise dos resultados, com os pontos mais bem avaliados, as dificuldades rel
   **Sim.** Todo o sistema foi construído exclusivamente com HTML5 (`index.html`), CSS3 (`style.css`) e JavaScript puro (`ByteStream.js`, `Produto.js`, `ArquivoProdutos.js` e `app.js`), sem frameworks ou bibliotecas externas.
 
 * **O relatório do trabalho foi entregue no APC?**  
-  **Não, ainda não.** Pelo cronograma do plano de trabalho no APC, a avaliação com usuários vai até 01/12/2026 e o relatório é elaborado entre 02/12 e 15/12/2026. O relatório será enviado no APC com os resultados reais do formulário, e este item será atualizado quando isso acontecer.
+  **Não, ainda não.** Pelo cronograma do plano de trabalho no APC, a avaliação com usuários vai até 01/12/2026 e o relatório é elaborado entre 02/12 e 15/12/2026. Os resultados da avaliação (seção 7) já estão consolidados e serão enviados no APC dentro desse prazo; este item será atualizado quando a entrega for feita.
 
 * **O trabalho está completo e funcionando sem erros de execução?**  
-  **Sim, quanto à aplicação.** Todas as operações de inclusão, busca por ID/nome, alteração *in-place*, alteração com realocação por estouro de slot, exclusão lógica por lápide (`'*'`), compactação física e persistência no `localStorage` foram validadas sem erros, inclusive executando o roteiro de teste da seção 7. A etapa de avaliação com usuários ainda está em andamento (ver seção 7).
+  **Sim.** Todas as operações de inclusão, busca por ID/nome, alteração *in-place*, alteração com realocação por estouro de slot, exclusão lógica por lápide (`'*'`), compactação física e persistência no `localStorage` foram validadas sem erros, inclusive executando o roteiro de teste da seção 7. A avaliação com usuários também foi concluída, com 10 participantes (ver seção 7).
 
 * **O trabalho é original e não a cópia de um trabalho de outro grupo?**  
   **Sim.** O código e a interface foram desenvolvidos originalmente pelo grupo, utilizando apenas a biblioteca `ByteStream.js` fornecida pelo professor na disciplina.
