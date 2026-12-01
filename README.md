@@ -170,7 +170,7 @@ Seguindo o plano de trabalho cadastrado no APC:
 |---|---|---|
 | 1 — Construção da visualização | 16/10/2026 a 17/11/2026 | Concluída (aplicação publicada no GitHub Pages) |
 | 2 — Avaliação de usabilidade | 18/11/2026 a 01/12/2026 | Concluída (10 participantes; resultados abaixo) |
-| 3 — Elaboração do relatório da atividade no APC | 02/12/2026 a 15/12/2026 | Em preparação |
+| 3 — Elaboração do relatório da atividade no APC | 02/12/2026 a 15/12/2026 | Concluída (relatório entregue no APC em 01/12/2026) |
 
 ### Procedimento de avaliação
 
@@ -256,7 +256,7 @@ Os 10 estudantes avaliados classificaram a ferramenta de maneira amplamente posi
   **Sim.** Todo o sistema foi construído exclusivamente com HTML5 (`index.html`), CSS3 (`style.css`) e JavaScript puro (`ByteStream.js`, `Produto.js`, `ArquivoProdutos.js` e `app.js`), sem frameworks ou bibliotecas externas.
 
 * **O relatório do trabalho foi entregue no APC?**  
-  **Não, ainda não.** Pelo cronograma do plano de trabalho no APC, a avaliação com usuários vai até 01/12/2026 e o relatório é elaborado entre 02/12 e 15/12/2026. Os resultados da avaliação (seção 7) já estão consolidados e serão enviados no APC dentro desse prazo; este item será atualizado quando a entrega for feita.
+  **Sim.** O relatório do projeto, com os resultados da avaliação com usuários, foi entregue no APC em 01/12/2026.
 
 * **O trabalho está completo e funcionando sem erros de execução?**  
   **Sim.** Todas as operações de inclusão, busca por ID/nome, alteração *in-place*, alteração com realocação por estouro de slot, exclusão lógica por lápide (`'*'`), compactação física e persistência no `localStorage` foram validadas sem erros, inclusive executando o roteiro de teste da seção 7. A avaliação com usuários também foi concluída, com 10 participantes (ver seção 7).
